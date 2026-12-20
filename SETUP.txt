@@ -1,0 +1,201 @@
+MY HABITS 3.0 — MONTHLY GRID + iCLOUD DRIVE
+Free personal web app • iPhone and Mac • December 2026
+
+NEW IN VERSION 3.0
+- The Habits tab defaults to compact monthly cards: three columns on typical
+  wider iPhones, two on smaller screens, and up to four on desktop.
+- Tap any date square to log or undo a completion, including past months.
+  Numeric habits open a dialog to enter or change the amount for that date.
+- The left/right arrows change months. The Log date field jumps to any date
+  (including past years); Today returns to the current day.
+- The + or check button on each tile logs or unlogs the selected date.
+  For larger tap targets, use the date picker and quick-log button, or List view.
+- Grid/List changes the layout; Details on a tile opens the detailed list with
+  edit, pause and delete controls. Category buttons filter the dashboard.
+- Future dates and paused dates cannot be logged. If you log before a habit's
+  original start date, its tracked start moves back to that date so streaks
+  and completion rates include the backdated period. Undoing that log does not
+  reset the start date automatically.
+- Data format, local storage keys, iCloud backups and restore are unchanged.
+  Back up before replacing files on your existing GitHub Pages repository.
+  Keep the same website address to retain existing local data.
+- 46 simulated-browser logic checks pass; real Safari/iPhone layout, service
+  worker upgrade, iCloud transfer and offline reload remain untested.
+
+WHAT CHANGED
+The dark interface, starter habits, all tracking types, categories,
+streaks, annual heatmaps, mood, habit reminders, pauses and CSV export remain.
+Firebase authentication and cloud database code have been removed. All live
+records are stored locally in the browser/app. JSON backups contain the full
+habit history, mood, pauses and habit settings. No account or API key is needed.
+The new iCloud workflow is snapshot transfer, NOT continuous two-way app sync.
+
+1. IF YOU ALREADY HAVE MY HABITS INSTALLED
+Before changing anything: open the old app on the device with your newest data
+and export a JSON backup from Settings. If you used Firebase, first sign in and
+wait for your latest records to load, then export. Save the file privately.
+Use the same GitHub Pages address to retain the existing browser storage key.
+If the address or browser changes, or the home-screen app has different local
+storage, import your JSON file. Old version 1 JSON exports are supported.
+If updating an old GitHub repository, replace the five web files below and
+remove firebase-config.js and firestore.rules from the current branch. This
+does not automatically delete any data in your old Firebase project. Once
+migration is verified, you can separately manage the old Firebase project.
+Do NOT delete your old app, browser data, or project before testing the backup.
+
+2. FREE HOSTING (GitHub Pages)
+Unzip the archive on your Mac. If you have not hosted My Habits before:
+- Sign in at https://github.com/ and create a PUBLIC repository my-habits.
+- Upload ONLY these five files from the my-habits folder directly to the
+  repository root (not the enclosing folder):
+      index.html
+      app.js
+      manifest.json
+      sw.js
+      icon.png
+- Open repository Settings > Pages. Choose Deploy from a branch, main,
+  / (root), Save. Wait for the published HTTPS link:
+      https://YOUR-USERNAME.github.io/my-habits/
+  (Use the actual link GitHub shows.)
+- Only the app source is public. NEVER upload a habit backup or CSV to GitHub.
+- GitHub Pages is free for public repositories under GitHub Free. No Apple
+  developer membership or Firebase account is required. iCloud uses your
+  existing storage allowance. Internet access is needed for the initial load
+  and updates; the service worker is designed to cache the app for offline use.
+
+If updating an existing site, keep the same repository, deployment and URL.
+Open online, reload, and then close/reopen the installed app if still showing
+the old settings. Do not clear browser data without first exporting a backup.
+
+3. INSTALL ON IPHONE
+- In Safari open the GitHub Pages HTTPS link.
+- From Share (or Page Menu > Share), choose Add to Home Screen.
+- Turn on Open as Web App if offered, then tap Add.
+- Open My Habits from the new home screen icon. Use this installed instance
+  consistently; its local storage may be distinct from Safari's tab.
+- Log a test completion. Close and reopen to check that it remains.
+- After an online visit, test Airplane Mode: reopen and log another test habit.
+  Turn connectivity back on. If offline reload does not work, open online again.
+
+4. INSTALL ON MAC
+- Open the SAME HTTPS link in Safari.
+- On macOS Sonoma or later, use File > Add to Dock (or the Share menu >
+  Add to Dock if available), then Add. Launch My Habits from the Dock.
+- On older macOS, use a Safari bookmark instead. The browser version works
+  without a separate installation.
+- Each device/browser/web-app instance has independent local records.
+  Import the newest data before recording habits on a different device.
+
+5. SET UP ICLOUD DRIVE
+Sign in to the same Apple Account on both devices and enable iCloud Drive.
+iPhone: Settings > your name > iCloud > Drive > Sync this iPhone.
+Mac: System Settings > your name > iCloud > Drive > Sync this Mac.
+In Files on iPhone or Finder on Mac, open iCloud Drive, create a folder
+named My Habits. This folder contains your private timestamped JSON backups.
+
+MANUAL BACKUP (works without Shortcuts)
+- Open My Habits > Settings > Share backup to iCloud.
+- If the share sheet supports files, choose Save to Files > iCloud Drive >
+  My Habits > Save. Exact menu names depend on OS/app.
+- If file sharing is unavailable, the app downloads the file instead.
+  You can also click Download JSON directly.
+  On iPhone, use Files to find the downloaded JSON and move it into
+  iCloud Drive / My Habits. On Mac, use Finder to move it from Downloads.
+- Check that the file is actually present. The app cannot verify whether
+  Apple saved or uploaded your file. "Last export requested" is not an
+  iCloud sync confirmation.
+- Each filename has a UTC timestamp and random suffix. Files do not overwrite
+  one another; periodically remove unneeded copies after verifying the newest.
+- CSV is useful for spreadsheet analysis, NOT a complete restore file.
+
+RESTORE (manual on BOTH devices)
+- Wait for the backup to appear in iCloud Drive; download it if necessary.
+- Open My Habits > Settings > Restore from iCloud Drive.
+- Browse to iCloud Drive / My Habits and select the desired JSON.
+- Read the comparison of data modification dates and entry counts and confirm
+  ONLY if you intend to replace local data. An older file receives an explicit
+  warning; a newer file can still conflict with independent edits.
+- The app keeps one previous local snapshot. Use Restore previous local copy
+  if you imported the wrong file; this swaps the current/previous snapshots.
+  Also keep independent iCloud backups. Local recovery is not permanent if
+  browser data is erased.
+- No automatic merge exists. Save a backup of BOTH devices before resolving
+  divergent edits. A newer filename is the export time, not necessarily the
+  newest underlying data; inspect the comparison in the restore prompt.
+
+6. APPLE SHORTCUTS: SAVE MY HABITS (optional)
+Create once on your iPhone. This assistant workflow is manually triggered;
+iCloud then syncs the saved file automatically.
+- Open Shortcuts > All Shortcuts > +. Name it Save My Habits.
+- Open shortcut Details (info button or name menu), enable Show in Share Sheet.
+- In the Receive action, restrict accepted types to Files. If no input is
+  provided, choose Stop and Respond or stop the shortcut if that option exists.
+- Add the Save File action. Set its input to Shortcut Input (not a URL).
+- In Save File, turn off Ask Where to Save if the option is available, and
+  choose iCloud Drive / My Habits as the destination. If your OS instead
+  requires choosing a folder on each run, keep Ask Where to Save enabled.
+  Leave Overwrite If File Exists OFF; unique names protect older backups.
+- Optionally add Show Notification: "My Habits backup saved".
+- Test with a non-sensitive sample JSON first: from My Habits Settings tap
+  Share backup to iCloud and select Save My Habits in the share sheet.
+  Grant folder permission if prompted. Confirm the JSON exists in Files.
+- If the shortcut is not visible or the web app only downloads, open Files,
+  long-press the downloaded JSON, Share > Save My Habits, or move it manually.
+- On Mac, a synced shortcut may also be available in the Share menu depending
+  on macOS settings. Otherwise, save/move the JSON using Finder.
+- Restore still uses the app's file picker; Shortcuts cannot safely inject
+  records directly into the web app's private browser storage. A pre-signed
+  installable shortcut is not included; these are manual setup instructions.
+
+OPTIONAL DAILY REMINDER (NOT background data transfer)
+Shortcuts > Automation > + > Time of Day > choose your desired time and Daily.
+Choose Run Immediately if available, add Show Notification with the message
+"Open My Habits and back up to iCloud Drive". On older iOS, automation options
+may differ. Alternatively create a recurring reminder in Apple Reminders.
+The reminder runs automatically; the user still needs to export/import.
+The app itself shows a backup prompt after edits when no recent export exists.
+
+7. RECOMMENDED TWO-DEVICE ROUTINE
+Before switching from iPhone to Mac:
+  iPhone: share backup -> Save My Habits shortcut (or Files).
+  Wait for iCloud to upload the file.
+  Mac: restore that file BEFORE logging new habits.
+Before switching back:
+  Mac: export JSON -> save to iCloud Drive.
+  iPhone: restore that file BEFORE logging new habits.
+Do not independently edit both devices if you want identical data.
+When working on only one device, just log normally and back up regularly.
+
+8. PRIVACY AND LIMITATIONS
+- Local storage is not iCloud storage, and can be erased/evicted by the OS
+  or clearing browser data. Keep backups. Using private browsing is not advised.
+- JSON and CSV files contain personal information in readable form. Keep
+  them in your private iCloud Drive folder and don't share the folder publicly.
+  The app adds no encryption beyond your device/iCloud protections.
+- Habit reminders remain in-app alerts while open. For background notifications
+  use recurring Apple Reminders. No push server is included.
+- Fully paused periods are skipped in streak calculations; partially paused
+  weeks/months still count. Changing targets changes retrospective statistics.
+- Weekly periods begin Monday. Avoidance logs mean success, not lapses.
+- File exports, imports and iCloud file synchronization are separate operations.
+  Opening the app does not automatically read iCloud or send new logs there.
+- This package is not deployed; you need to host it and configure Shortcuts.
+
+9. VERIFICATION
+Automated Node tests with a mocked browser environment passed the tracking,
+snapshot validation, older-file confirmation/cancel, restore/recovery, CSV
+download request and file-sharing/fallback logic. A Chromium integration test
+was attempted but could not start because the browser executable was missing.
+Actual Safari rendering, native Apple Share Sheet, Shortcuts, iCloud file
+transfer and offline service-worker reload were NOT tested on Apple hardware.
+
+On your devices: use a test habit first, save a backup, verify it in Files and
+Finder, restore on the other device, confirm the test habit is present, then
+try restoring an older file and canceling. Test offline with Airplane Mode.
+
+Official documentation:
+GitHub Pages: https://docs.github.com/en/pages/quickstart
+iPhone web app: https://support.apple.com/guide/iphone/iphea86e5236/ios
+Mac web app: https://support.apple.com/guide/safari/ibrw9e991864/mac
+iCloud Drive: https://support.apple.com/en-us/118443
+Shortcuts share sheet: https://support.apple.com/guide/shortcuts/apd163eb9f95/ios
